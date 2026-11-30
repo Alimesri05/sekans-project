@@ -1,0 +1,66 @@
+/* فونت وزیرمتن به‌صورت محلی سرو می‌شود؛ دیگر به Google Fonts وابسته نیست */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/assets/fonts/Vazirmatn-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  /* حلقهٔ فوکوس قابل‌دیدن برای کیبورد (در طراحی قبلی همه‌جا outline-none بود) */
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+  /* جلوگیری از زوم خودکار iOS هنگام فوکوس روی فیلدها */
+  @media (max-width: 639px) {
+    input, select, textarea { font-size: 16px; }
+  }
+}
+
+@layer components {
+  /* بیلبورد: اول vh برای مرورگرهای قدیمی، بعد svh که با نوار آدرس موبایل نمی‌پرد */
+  .hero-section {
+    min-height: 72vh;
+    min-height: 72svh;
+  }
+  @media (min-width: 1024px) {
+    .hero-section {
+      min-height: 84vh;
+      min-height: 84svh;
+    }
+  }
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #08080b; }
+::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* هاور فقط روی دستگاه‌هایی که واقعاً هاور دارند (روی موبایل «گیر» نمی‌کند) */
+@media (hover: hover) {
+  .poster-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

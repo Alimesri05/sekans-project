@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#08080b" />
+  <title>سکانس | فیلمی که امشب حالت می‌خواد</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body class="bg-[#08080b] text-zinc-100 antialiased selection:bg-[#E50914] selection:text-white overflow-x-hidden pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
+
+  <!-- ==================== هدر شیشه‌ای سینمایی (شبیه نتفلیکس) ==================== -->
+  <header id="main-header" class="fixed top-0 inset-x-0 z-40 transition-all duration-500 bg-gradient-to-b from-black/90 via-black/50 to-transparent">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- لوگو و لینک‌های ناوبری -->
+      <div class="flex items-center gap-4 xl:gap-8 min-w-0">
+        <button data-nav="home" class="flex items-center gap-2.5 shrink-0 group">
+          <img src="/assets/logo.svg" alt="سکانس" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-lg transition-transform duration-300 group-hover:scale-105" />
+          <div class="flex items-baseline gap-2">
+            <span class="text-xl sm:text-2xl font-black tracking-tight text-white">سکانس</span>
+            <span class="text-[10px] font-bold tracking-[0.22em] text-zinc-400 uppercase hidden xl:inline">SEKANS</span>
+          </div>
+        </button>
+
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium whitespace-nowrap">
+          <button data-nav="home" class="nav-link text-white font-bold transition-colors">صفحه اصلی</button>
+          <button data-nav="studio" class="nav-link text-zinc-400 hover:text-zinc-100 transition-colors flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#E50914]"></span>
+            <span>پیشنهاد بر اساس حال</span>
+          </button>
+          <button data-nav="explore" class="nav-link text-zinc-400 hover:text-zinc-100 transition-colors">فیلم و سریال</button>
+        </nav>
+      </div>
+
+      <!-- ابزارهای سمت چپ: جستجوی سریع، نشانگر حس فعلی، مشاور و حساب کاربری -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- جستجوی موبایل: ورود مستقیم به کاوش -->
+        <button type="button" id="mobile-search-btn" aria-label="جستجو" class="sm:hidden p-2 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/10 text-zinc-200 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        </button>
+
+        <!-- جستجوی بازشونده -->
+        <div class="relative hidden sm:flex items-center">
+          <svg class="w-4 h-4 text-zinc-400 absolute right-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="header-search" type="text" placeholder="جستجوی فیلم، کارگردان..." class="w-32 md:w-44 xl:w-60 focus:w-44 md:focus:w-56 xl:focus:w-72 transition-all duration-300 bg-black/55 hover:bg-black/75 focus:bg-zinc-900/95 border border-white/15 focus:border-white/40 rounded-full pr-9 pl-4 py-1.5 text-xs text-white placeholder:text-zinc-500 focus:outline-none backdrop-blur-md" />
+        </div>
+
+        <!-- کپسول حس فعلی -->
+        <button data-nav="studio" id="current-mood-trigger" class="flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.14] border border-white/10 backdrop-blur-md text-xs font-medium text-zinc-200 whitespace-nowrap shrink-0 transition">
+          <span class="w-2 h-2 rounded-full bg-[#46d369]"></span>
+          <span><span class="hidden sm:inline">حس امشب: </span><span id="header-mood-text">متعادل</span></span>
+        </button>
+
+        <!-- دکمه مشاور گفتگو -->
+        <button id="open-concierge-btn" title="مشاور فیلم" aria-label="مشاور فیلم" class="shrink-0 p-2 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/10 text-zinc-200 transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== نمای ۱: صفحه اصلی (Hero Billboard + ردیف‌های افقی نتفلیکسی) ==================== -->
+  <main id="view-home" class="app-view">
+    <!-- بیلبورد تمام‌صفحه سینمایی -->
+    <section class="hero-section relative w-full flex items-end overflow-hidden">
+      <img id="hero-backdrop-img" src="/assets/backdrops/1.jpg" alt="" class="absolute inset-0 w-full h-full object-cover object-center scale-[1.02] transition-opacity duration-700" />
+      <!-- لایه‌های گرادیان سینمایی عمیق برای خوانایی بی‌نقص متن فارسی -->
+      <div class="absolute inset-0 bg-gradient-to-l from-[#08080b] via-[#08080b]/70 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#08080b] via-[#08080b]/35 to-black/30"></div>
+
+      <div class="relative z-10 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 pb-12 sm:pb-16 pt-28">
+        <div class="max-w-2xl space-y-4 sm:space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 border border-white/15 backdrop-blur-md text-[11px] font-semibold tracking-wide text-zinc-200">
+            <span class="w-2 h-2 rounded-full bg-[#E50914]"></span>
+            <span id="hero-kicker">پیشنهاد ویژه امشب</span>
+          </div>
+
+          <h1 id="hero-title" class="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.15]"></h1>
+
+          <div id="hero-meta" class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold"></div>
+
+          <p id="hero-overview" class="text-zinc-300 text-sm sm:text-base leading-relaxed line-clamp-3 max-w-xl"></p>
+
+          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 pt-2">
+            <button id="hero-detail-btn" class="w-full sm:w-auto justify-center inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 rounded-xl bg-white hover:bg-zinc-200 text-black font-extrabold text-sm transition shadow-xl">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              <span>بررسی و جزئیات فیلم</span>
+            </button>
+
+            <a id="hero-watch-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#E50914] hover:bg-[#f6121d] text-white font-extrabold text-sm backdrop-blur-md border border-[#E50914] transition shadow-[0_8px_30px_rgba(229,9,20,0.35)]">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              <span>تماشا در myf2ms.top</span>
+            </a>
+
+            <button data-nav="studio" class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-3 sm:py-3.5 rounded-xl bg-[#E50914]/90 hover:bg-[#E50914] text-white font-bold text-sm transition shadow-lg shadow-[#E50914]/25">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1M8.7 15.3l-2.1 2.1m0-10.8 2.1 2.1m6.6 6.6 2.1 2.1"></path>
+              </svg>
+              <span>فیلم متناسب با حال الانت</span>
+            </button>
+          </div>
+
+          <!-- نقاط تغییر فیلم بیلبورد -->
+          <div id="hero-dots" class="flex items-center gap-2 pt-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- نوار انتخاب سریع حس امشب روی صفحه اول -->
+    <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 -mt-4 relative z-20 mb-10">
+      <div class="rounded-2xl bg-[#111116]/90 border border-white/[0.08] backdrop-blur-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-2xl">
+        <div class="space-y-0.5 lg:max-w-[15rem] xl:max-w-none lg:shrink-0">
+          <h2 class="text-sm sm:text-base font-bold text-white">امشب در چه حال‌وهوایی هستی؟</h2>
+          <p class="text-xs text-zinc-400">با انتخاب حس فعلیت یا اسکن چهره، تمام چیدمان فیلم‌ها برایت شخصی‌سازی می‌شود.</p>
+        </div>
+        <div id="quick-mood-bar" class="flex flex-wrap lg:flex-nowrap items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ردیف‌های افقی سینمایی (Rails) -->
+    <div id="home-rails-container" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 space-y-11 pb-16"></div>
+  </main>
+
+  <!-- ==================== نمای ۲: استودیو پیشنهاد هوشمند بر اساس حال (دوربین + متن + دونفره) ==================== -->
+  <section id="view-studio" class="app-view hidden pt-24 sm:pt-28 pb-16 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-8 space-y-2">
+      <span class="text-xs font-bold tracking-wider text-[#E50914] uppercase">کشف شخصی‌سازی‌شده</span>
+      <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">امشب چه فیلمی واقعاً بهت می‌چسبه؟</h1>
+      <p class="text-sm text-zinc-400 leading-relaxed">
+        می‌توانی چهره‌ات را با دوربین اسکن کنی، عکس سلفی بدهی یا در یک جمله حال‌وهوای امشبت را بنویسی تا دقیق‌ترین انتخاب‌ها برایت چیده شوند.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+      <!-- کارت ۱: اسکن چهره با وبکم زنده یا آپلود عکس سلفی -->
+      <div class="lg:col-span-6 rounded-3xl bg-[#111116] border border-white/[0.08] p-5 sm:p-7 flex flex-col justify-between space-y-5">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-white">تشخیص حس از چهره</h2>
+            <p id="camera-helper-text" class="text-xs text-zinc-400 mt-1">دوربین را روشن کن یا یک تصویر سلفی انتخاب کن.</p>
+          </div>
+          <span id="face-detected-pill" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-[#46d369]/15 text-[#46d369] border border-[#46d369]/30"></span>
+        </div>
+
+        <!-- قاب نمایاب دوربین / پیش‌نمایش عکس -->
+        <div class="relative rounded-2xl overflow-hidden bg-[#08080b] border border-white/[0.07] aspect-[16/10] flex items-center justify-center">
+          <video id="studio-video" playsinline muted class="hidden w-full h-full object-cover scale-x-[-1]"></video>
+          <img id="studio-photo-preview" alt="" class="hidden w-full h-full object-cover" />
+
+          <!-- راهنمای کادر چهره هنگام روشن بودن دوربین -->
+          <div id="camera-oval-guide" class="hidden pointer-events-none absolute inset-0 flex items-center justify-center">
+            <div class="w-40 h-52 rounded-full border-2 border-dashed border-white/40 shadow-[0_0_0_9999px_rgba(0,0,0,0.38)]"></div>
+          </div>
+
+          <!-- وضعیت اولیه پیش از باز شدن دوربین -->
+          <div id="camera-idle-placeholder" class="text-center p-6 space-y-3 max-w-sm">
+            <div class="w-14 h-14 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center mx-auto text-zinc-300">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path>
+                <circle cx="12" cy="13" r="3"></circle>
+              </svg>
+            </div>
+            <p id="camera-placeholder-msg" class="text-xs text-zinc-400 leading-relaxed">
+              تصویر چهره فقط در همان لحظه برای تشخیص حالت چهره بررسی می‌شود و جایی ذخیره نمی‌گردد.
+            </p>
+            <button id="open-newtab-camera-btn" type="button" class="hidden mx-auto items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition">
+              <span>باز کردن در تب مستقل مرورگر برای وبکم زنده</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- دکمه‌های کنترل دوربین و آپلود عکس -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button id="start-camera-btn" type="button" class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-white hover:bg-zinc-200 text-black font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+            <span>روشن کردن دوربین</span>
+          </button>
+
+          <button id="capture-frame-btn" type="button" class="hidden flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-[#E50914] hover:bg-[#f6121d] text-white font-bold text-xs sm:text-sm transition">
+            ثبت تصویر و تشخیص حس
+          </button>
+
+          <button id="stop-camera-btn" type="button" class="hidden py-3 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-xs transition">
+            بستن دوربین
+          </button>
+
+          <label class="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-white/10 font-semibold text-xs sm:text-sm transition cursor-pointer flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span>انتخاب عکس چهره / سلفی</span>
+            <input id="selfie-file-input" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- کارت ۲: توصیف حال‌وهوا، زمان آزاد و تماشای دونفره -->
+      <div class="lg:col-span-6 rounded-3xl bg-[#111116] border border-white/[0.08] p-5 sm:p-7 flex flex-col justify-between space-y-5">
+        <div class="space-y-5">
+          <div>
+            <label for="studio-mood-text" class="block text-base sm:text-lg font-bold text-white mb-1">یا از حس‌وحال امشبت بگو</label>
+            <p class="text-xs text-zinc-400 mb-3">آزادانه بنویس چه روزی داشتی یا دلت چه فضایی می‌خواهد.</p>
+            <textarea id="studio-mood-text" rows="3" placeholder="مثلاً: امروز روز شلوغی داشتم، خسته‌ام و دلم یه فیلم گرم و امیدبخش می‌خواد که حالمو جا بیاره..." class="w-full rounded-2xl bg-[#08080b] border border-white/10 focus:border-white/35 focus:outline-none p-3.5 text-xs sm:text-sm text-white placeholder:text-zinc-600 leading-relaxed"></textarea>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3 text-xs">
+            <div>
+              <label class="block text-zinc-400 mb-1.5 font-medium">ریتم و انرژی دلخواهت؟</label>
+              <select id="studio-energy" class="w-full rounded-xl bg-[#08080b] border border-white/10 px-3.5 py-2.5 text-zinc-200 focus:outline-none focus:border-white/30">
+                <option value="balanced">متعادل و خوش‌ریتم</option>
+                <option value="joyful">پرانرژی، شاد و سرزنده</option>
+                <option value="calm_low">آرام، لطیف و دلگرم‌کننده</option>
+                <option value="intense">پرهیجان و پرشتاب</option>
+                <option value="curious">پرتعلیق و معمایی</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-zinc-400 mb-1.5 font-medium">دنبال چه تجربه‌ای هستی؟</label>
+              <select id="studio-craving" class="w-full rounded-xl bg-[#08080b] border border-white/10 px-3.5 py-2.5 text-zinc-200 focus:outline-none focus:border-white/30">
+                <option value="masterpiece">داستان عمیق و ماندگار</option>
+                <option value="feel_good">لبخند و حال خوب</option>
+                <option value="comfort">آرامش و امید</option>
+                <option value="adrenaline">آدرنالین و اکشن</option>
+                <option value="mystery_twist">غافلگیری و پیچش داستانی</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-zinc-400 mb-1.5 font-medium">چقدر زمان داری؟</label>
+              <select id="studio-runtime" class="w-full rounded-xl bg-[#08080b] border border-white/10 px-3.5 py-2.5 text-zinc-200 focus:outline-none focus:border-white/30">
+                <option value="">فرقی نمی‌کند</option>
+                <option value="110">زیر ۱۱۰ دقیقه</option>
+                <option value="130">زیر ۲ ساعت و ۱۰ دقیقه</option>
+                <option value="155">زیر ۲ ساعت و نیم</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-zinc-400 mb-1.5 font-medium">تماشای دونفره (حس همراهت)</label>
+              <select id="studio-second-mood" class="w-full rounded-xl bg-[#08080b] border border-white/10 px-3.5 py-2.5 text-zinc-200 focus:outline-none focus:border-white/30">
+                <option value="">تنها می‌بینم</option>
+                <option value="happy">همراهم شاد و پرانرژی است</option>
+                <option value="sad">همراهم خسته یا دلگیر است</option>
+                <option value="angry">همراهم دنبال هیجان و اکشن است</option>
+                <option value="surprise">همراهم عاشق فیلم معمایی است</option>
+                <option value="neutral">همراهم سلیقه متعادل دارد</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <button id="studio-discover-btn" type="button" class="w-full py-3.5 rounded-xl bg-[#E50914] hover:bg-[#f6121d] text-white font-extrabold text-sm transition shadow-lg shadow-[#E50914]/25">
+          نمایش بهترین فیلم‌های امشب من
+        </button>
+      </div>
+    </div>
+
+    <!-- نتایج شخصی‌سازی‌شده استودیو -->
+    <div id="studio-results-wrap" class="mt-12 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+        <div>
+          <span class="text-xs text-zinc-400">منتخب اختصاصی بر اساس حس تو</span>
+          <h3 id="studio-result-title" class="text-xl sm:text-2xl font-black text-white mt-0.5"></h3>
+        </div>
+        <button id="studio-more-btn" type="button" class="px-4 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 text-xs font-bold text-zinc-200 transition">
+          پیشنهادهای تازه‌تر
+        </button>
+      </div>
+      <div id="studio-results-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5"></div>
+    </div>
+  </section>
+
+  <!-- ==================== نمای ۳: کاوش کامل کاتالوگ فیلم‌ها ==================== -->
+  <section id="view-explore" class="app-view hidden pt-24 sm:pt-28 pb-16 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 space-y-7">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-black text-white">کاوش آرشیو فیلم و سریال‌ها</h1>
+        <p id="explore-count-text" class="text-xs sm:text-sm text-zinc-400 mt-1"></p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 w-full lg:w-auto">
+        <input id="explore-search-input" type="text" placeholder="نام فارسی، انگلیسی یا کارگردان..." class="rounded-xl bg-[#111116] border border-white/10 focus:border-white/35 focus:outline-none px-4 py-2.5 text-xs sm:text-sm text-white" />
+        <select id="explore-genre-select" class="rounded-xl bg-[#111116] border border-white/10 px-3.5 py-2.5 text-xs sm:text-sm text-zinc-200 focus:outline-none">
+          <option value="all">همه ژانرها</option>
+          <option value="drama">درام</option>
+          <option value="sci-fi">علمی‌تخیلی</option>
+          <option value="action">اکشن</option>
+          <option value="thriller">هیجان‌انگیز</option>
+          <option value="mystery">معمایی</option>
+          <option value="comedy">کمدی</option>
+          <option value="animation">انیمیشن</option>
+          <option value="crime">جنایی</option>
+          <option value="adventure">ماجراجویی</option>
+          <option value="biography">زندگی‌نامه‌ای</option>
+        </select>
+        <select id="explore-sort-select" class="rounded-xl bg-[#111116] border border-white/10 px-3.5 py-2.5 text-xs sm:text-sm text-zinc-200 focus:outline-none">
+          <option value="match">بیشترین تناسب با حال من</option>
+          <option value="rating">بالاترین امتیاز IMDb</option>
+          <option value="newest">جدیدترین آثار</option>
+          <option value="classic">آثار کلاسیک</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="explore-type-chips" class="flex flex-wrap items-center gap-2">
+      <button type="button" data-exp-type="all" class="px-4 py-1.5 rounded-full text-xs font-bold border transition bg-white text-black border-white">همه آثار</button>
+      <button type="button" data-exp-type="movie" class="px-4 py-1.5 rounded-full text-xs font-bold border transition bg-white/[0.04] text-zinc-300 border-white/10 hover:bg-white/[0.08]">فقط فیلم‌ها (۲۵۰)</button>
+      <button type="button" data-exp-type="series" class="px-4 py-1.5 rounded-full text-xs font-bold border transition bg-white/[0.04] text-zinc-300 border-white/10 hover:bg-white/[0.08]">فقط سریال‌ها (۵۰)</button>
+    </div>
+    <div id="explore-mood-chips" class="flex flex-wrap items-center gap-2"></div>
+    <div id="explore-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5"></div>
+    <div id="explore-more-wrap" class="hidden flex justify-center pt-2">
+      <button id="explore-more-btn" type="button" class="px-6 py-3 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/10 text-xs sm:text-sm font-bold text-zinc-200 transition"></button>
+    </div>
+  </section>
+
+  <!-- فوتر مینیمال و حرفه‌ای -->
+  <footer class="border-t border-white/[0.06] bg-[#060609] py-10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 text-center sm:text-start">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-2.5 gap-y-1">
+        <img src="/assets/logo.svg" alt="سکانس" class="w-6 h-6 rounded-md opacity-80" />
+        <span class="font-bold text-zinc-300">سکانس (SEKANS)</span>
+        <span>— تجربه‌ی هوشمند کشف فیلم بر اساس حس لحظه‌ای</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        <button data-nav="home" class="hover:text-zinc-300 transition">صفحه اصلی</button>
+        <button data-nav="studio" class="hover:text-zinc-300 transition">پیشنهاد هوشمند</button>
+        <button data-nav="explore" class="hover:text-zinc-300 transition">آرشیو فیلم و سریال</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نوار ناوبری پایین مخصوص موبایل (ریسپانسیو مدرن شبیه اپ بومی) -->
+  <nav aria-label="ناوبری اصلی" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#08080b]/95 backdrop-blur-xl border-t border-white/[0.08] grid grid-cols-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] px-2 text-[11px]">
+    <button data-nav="home" class="mob-nav flex flex-col items-center gap-1 text-white font-semibold">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+      <span>خانه</span>
+    </button>
+    <button data-nav="studio" class="mob-nav flex flex-col items-center gap-1 text-zinc-500">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+      <span>حس امشب</span>
+    </button>
+    <button data-nav="explore" class="mob-nav flex flex-col items-center gap-1 text-zinc-500">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+      <span>کاوش</span>
+    </button>
+  </nav>
+
+  <!-- ==================== مودال سینمایی جزئیات فیلم (شبیه نتفلیکس) ==================== -->
+  <div id="movie-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm overflow-y-auto p-0 sm:p-6 md:p-10">
+    <div class="max-w-4xl mx-auto bg-[#111116] sm:rounded-3xl border border-white/10 overflow-hidden shadow-2xl relative min-h-screen sm:min-h-0">
+      <button id="close-movie-modal" aria-label="بستن" class="fixed sm:absolute top-[max(1rem,env(safe-area-inset-top))] left-4 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-black text-white border border-white/15 flex items-center justify-center transition">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="movie-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ==================== دراور مشاور اختصاصی سکانس (Slide-over Concierge) ==================== -->
+  <div id="concierge-drawer" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-md bg-[#0e0e13] border-r border-white/10 h-full max-h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-white/[0.08] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-[#E50914]/15 border border-[#E50914]/30 flex items-center justify-center text-[#E50914]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold text-white">مشاور اختصاصی سکانس</h3>
+            <p class="text-[11px] text-zinc-400">پیشنهاد سریع بر اساس حس، زمان یا فیلم مورد علاقه‌ات</p>
+          </div>
+        </div>
+        <button id="close-concierge-btn" aria-label="بستن" class="shrink-0 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 text-zinc-300 flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="px-4 py-3 border-b border-white/[0.06] flex gap-2 overflow-x-auto no-scrollbar">
+        <button data-concierge-chip="خسته‌ام، یه فیلم گرم و امیدبخش زیر ۱۲۰ دقیقه معرفی کن" class="shrink-0 px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-zinc-300 transition">فیلم امیدبخش کوتاه</button>
+        <button data-concierge-chip="یه فیلم معمایی شبیه تلقین معرفی کن که پایان غافلگیرکننده داشته باشه" class="shrink-0 px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-zinc-300 transition">شبیه تلقین و معمایی</button>
+        <button data-concierge-chip="دونفره نشستیم؛ من شادم ولی دوستم خسته است، چی ببینیم؟" class="shrink-0 px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-zinc-300 transition">تماشای دونفره</button>
+        <button data-concierge-chip="فیلم بعدی رو پیشنهاد بده" class="shrink-0 px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-[11px] text-zinc-300 transition">پیشنهاد جدیدتر</button>
+      </div>
+
+      <div id="concierge-messages" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
+
+      <form id="concierge-form" class="p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-white/[0.08] flex gap-2 bg-[#09090d]">
+        <input id="concierge-input" type="text" placeholder="حالت یا سلیقه امشبت رو بنویس..." class="flex-1 rounded-xl bg-zinc-900 border border-white/10 focus:border-white/30 focus:outline-none px-3.5 py-2.5 text-xs text-white" />
+        <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#E50914] hover:bg-[#f6121d] text-white text-xs font-bold transition">ارسال</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
